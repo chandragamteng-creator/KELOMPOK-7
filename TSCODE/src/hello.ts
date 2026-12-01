@@ -1,3 +1,4 @@
+// Chandra Solahudin Adhari
 import * as readline from "readline"; //Digunakan untuk mengimpor module readline dari Node.js.
 
 // Mengimpor stdin dan stdout untuk mengakses terminal
