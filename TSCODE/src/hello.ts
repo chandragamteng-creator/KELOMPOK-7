@@ -54,3 +54,32 @@ type DataTersimpan = {
     peminjaman: PeminjamanTersimpan[]
     nomorPeminjaman: number
 }
+
+// Menyimpan data awal buku (seed) menggunakan array of object
+const daftarBuku: Buku[] = [
+    { id: "B001", judul: "Laskar Pelangi", pengarang: "Andrea Hirata", tahunTerbit: 2005, stok: 3, tersedia: true },
+    { id: "B002", judul: "Bumi", pengarang: "Tere Liye", tahunTerbit: 2014, stok: 2, tersedia: true },
+    { id: "B003", judul: "Negeri 5 Menara", pengarang: "Ahmad Fuadi", tahunTerbit: 2009, stok: 4, tersedia: true },
+    { id: "B004", judul: "Dilan 1990", pengarang: "Pidi Baiq", tahunTerbit: 2014, stok: 0, tersedia: false },
+    { id: "B005", judul: "Filosofi Teras", pengarang: "Henry Manampiring", tahunTerbit: 2018, stok: 5, tersedia: true },
+    { id: "B006", judul: "Sapiens", pengarang: "Yuval Noah Harari", tahunTerbit: 2011, stok: 1, tersedia: true }
+]
+
+// Menyimpan data awal anggota (seed)
+const daftarAnggota: Anggota[] = [
+    { id: "A001", nama: "Budi Santoso", kontak: "081234567890" },
+    { id: "A002", nama: "Siti Aminah", kontak: "082345678901" },
+    { id: "A003", nama: "Andi Wijaya", kontak: "andi@email.com" }
+]
+
+// Menyimpan seluruh transaksi peminjaman
+const daftarPeminjaman: Peminjaman[] = []
+
+// Menyimpan nomor transaksi berikutnya (nilainya berubah sehingga memakai let)
+let nomorPeminjaman: number = 1
+
+// Menyimpan nilai tetap aplikasi (tidak berubah sehingga memakai const)
+const FILE_DATA: string = "data.json"
+const DENDA_PER_HARI: number = 5000
+const MAKS_PERPANJANGAN: number = 2
+const MS_PER_HARI: number = 1000 * 60 * 60 * 24
