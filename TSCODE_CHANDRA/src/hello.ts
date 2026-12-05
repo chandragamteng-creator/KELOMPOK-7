@@ -105,3 +105,16 @@ function parseTanggal(teks: string): Date | null {
     if (cocok === null) {
         return null;
     }
+
+     // Mengambil hari, bulan, dan tahun dari teks
+    const hari: number = Number(cocok[1]);
+    const bulan: number = Number(cocok[2]);
+    const tahun: number = Number(cocok[3]);
+
+    // Membuat tanggal lalu memastikan tidak berubah (misal 31-02 ditolak)
+    const tanggal: Date = new Date(tahun, bulan - 1, hari);
+    const valid: boolean =
+        tanggal.getFullYear() === tahun && tanggal.getMonth() === bulan - 1 && tanggal.getDate() === hari;
+
+    return valid ? tanggal : null;
+}
