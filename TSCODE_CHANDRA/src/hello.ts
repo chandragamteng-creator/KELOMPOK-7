@@ -83,3 +83,25 @@ const FILE_DATA: string = "data.json"
 const DENDA_PER_HARI: number = 5000
 const MAKS_PERPANJANGAN: number = 2
 const MS_PER_HARI: number = 1000 * 60 * 60 * 24
+
+// Chandra Solahudin Adhari
+// Validasi: fungsi tanggal
+// Fungsi untuk mengubah tanggal menjadi format Indonesia (parameter + return string)
+function formatTanggal(tanggal: Date): string {
+    return tanggal.toLocaleDateString("id-ID");
+}
+
+// Fungsi untuk menambah hari pada tanggal tanpa mengubah tanggal asli
+function tambahHari(tanggal: Date, jumlahHari: number): Date {
+    const hasil: Date = new Date(tanggal);
+    hasil.setDate(hasil.getDate() + jumlahHari);
+    return hasil;
+}
+
+// Fungsi untuk mengubah teks DD-MM-YYYY menjadi tanggal (null jika format salah)
+function parseTanggal(teks: string): Date | null {
+    // Memeriksa format dengan ekspresi reguler
+    const cocok: RegExpMatchArray | null = teks.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+    if (cocok === null) {
+        return null;
+    }
