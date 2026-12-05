@@ -132,6 +132,65 @@ function judulBukuDari(id: string): string {
     return buku !== undefined ? buku.judul : "(data buku sudah dihapus)";
 }
 
+// ==========================================================
+// BAGIAN 9: FITUR DELETE (HAPUS DATA)
+// ==========================================================
+
+// Muhammad Rafi Dhiyaul Haq
+// Delete buku
+// Fungsi untuk menghapus buku berdasarkan kode dengan konfirmasi Y/N
+async function hapusBuku(): Promise<void> {
+    console.log("\n========== HAPUS BUKU ==========");
+
+    // Menangani data kosong
+    if (daftarBuku.length === 0) {
+        console.log("Data buku masih kosong.");
+        return;
+    }
+
+    // Mencari posisi buku di dalam array menggunakan findIndex
+    const kode: string = (await bacaTeks("Masukkan kode buku yang dihapus:
+")).toUpperCase();
+    const indeks: number = daftarBuku.findIndex(buku => buku.id === kode);
+
+    if (indeks === -1) {
+        console.log("Buku dengan kode tersebut tidak ditemukan.");
+        return;
+    }
+
+    // Cek keterkaitan: buku yang masih dipinjam tidak boleh dihapus
+    if (daftarPeminjaman.some(data => data.idBuku === kode && !data.status)) {
+        console.log("Buku tidak dapat dihapus karena masih ada peminjaman aktif.");
+        return;
+    }
+
+    // Mengambil buku pada posisi tersebut dan memastikan datanya ada
+    const bukuDihapus: Buku | undefined = daftarBuku[indeks];
+    if (bukuDihapus === undefined) {
+        console.log("Buku dengan kode tersebut tidak ditemukan.");
+        return;
+    }   
+
+    // Menampilkan data lalu meminta konfirmasi
+    cetakBuku(bukuDihapus);
+    const yakin: boolean = await bacaKonfirmasi("\nYakin hapus buku ini? (Y/N): ");
+    
+    // Menghapus data dari array menggunakan splice jika dikonfirmasi
+     if (yakin) {
+        daftarBuku.splice(indeks, 1);
+        simpanData();
+        console.log("Buku berhasil dihapus.");
+    } else {
+        console.log("Penghapusan dibatalkan.");
+    }
+}
+
+
+
+
+
+
+
 
 
 
