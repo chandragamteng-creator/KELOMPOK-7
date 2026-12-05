@@ -10,7 +10,7 @@ function simpanData(): void {
             anggota: daftarAnggota,
             peminjaman: daftarPeminjaman,
             pengembalian: daftarPengembalian,
-        };
+    };
 
     // Menulis file dan menangani kemungkinan error
     try {
@@ -59,6 +59,52 @@ function muatData(): void {
         console.log("Gagal memuat file data. Memakai data awal.");
     }
 }
+
+// Muhammad Rafi Dhiyaul Haq
+// Integrasi operator: denda dan keterlambatan
+// Fungsi untuk menghitung hari keterlambatan (return number)
+function hitungHariTerlambat(jatuhTempo: Date, sekarang: Date): number {
+    // Menyalin tanggal agar objek asli tidak berubah
+    const tanggalJatuhTempo: Date = new Date(jatuhTempo);
+    const tanggalSekarang: Date = new Date(sekarang);
+
+    // Menghilangkan informasi jam agar perhitungan hanya berdasarkan tanggal
+    tanggalJatuhTempo.setHours(0, 0, 0, 0);
+    tanggalSekarang.setHours(0, 0, 0, 0);
+
+    // Menghitung selisih dalam milidetik
+    let selisih: number = tanggalSekarang.getTime() - tanggalJatuhTempo.getTime();
+
+    // Mengubah milidetik menjadi hari menggunakan compound operator /=
+    selisih /= MS_PER_HARI;
+
+    // Keterlambatan tidak boleh negatif
+    return Math.max(0, Math.round(selisih));
+}
+
+// Fungsi untuk menghitung denda = selisih hari x tarif (return number)
+function hitungDenda(hariTerlambat: number): number {
+     return hariTerlambat * DENDA_PER_HARI;
+}
+
+// Fungsi untuk mengubah jumlah hari menjadi teks "minggu dan hari" (return string)
+function formatKeterlambatan(hari: number): string {
+    // Jika tidak terlambat, kembalikan teks tepat waktu
+    if (hari <= 0) {
+        return "Tepat waktu";
+    }
+
+    // Menghitung minggu penuh (operator /) dan sisa hari (operator modulus %)
+    const minggu: number = Math.floor(hari / 7);
+    const sisaHari: number = hari % 7;
+
+     return Terlambat ${hari} hari (${minggu} minggu ${sisaHari} hari);
+}
+
+
+
+
+
 
 
 
