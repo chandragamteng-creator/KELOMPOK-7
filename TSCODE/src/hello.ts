@@ -1,0 +1,85 @@
+// Chandra Solahudin Adhari
+import * as readline from "readline" //Digunakan untuk mengimpor module readline dari Node.js.
+
+// Mengimpor stdin dan stdout untuk mengakses terminal
+import { stdin as input, stdout as output } from "node:process"
+
+import * as fs from "node:fs" // Mengimpor fs untuk membaca dan menulis file JSON
+
+const rl = readline.createInterface({ input, output }); // Membuat koneksi input dan output terminal
+
+function tanya(pesan: string): Promise<string> {
+    return new Promise<string>(selesai => {
+        // Menampilkan pertanyaan lalu mengirim jawaban pengguna lewat callback
+        rl.question(pesan, jawaban => selesai(jawaban))
+    })
+}
+
+// struktur data
+// struktur data untuk buku
+type Buku = {
+    id: string  // kode unik buku, contoh: B001
+    judul: string  // judul buku
+    pengarang: string  // nama pengarang
+    tahunTerbit: number  // tahun terbit buku
+    stok: number  // jumlah eksemplar buku
+    tersedia: boolean  // true jika stok lebih dari 0
+}
+// struktur data untuk anggota
+type Anggota = {
+    id: string  // ID unik anggota, contoh: A001
+    nama: string  // nama lengkap anggota
+    kontak: string  // nomor telepon atau email anggota
+}
+// struktur data untuk peminjaman
+type Peminjaman = {
+    id: number  // nomor transaksi
+    idAnggota: string  // ID anggota peminjam
+    idBuku: string  // kode buku yang dipinjam
+    tanggalPinjam: Date  // tanggal buku dipinjam
+    tanggalJatuhTempo: Date  // batas tanggal pengembalian
+    tanggalKembali: Date | null  // tanggal dikembalikan (null jika belum)
+    jumlahPerpanjangan: number  // berapa kali peminjaman diperpanjang
+    denda: number  // total denda saat dikembalikan
+    status: boolean  // true jika sudah dikembalikan
+}
+type PeminjamanTersimpan = Omit<Peminjaman, "tanggalPinjam" | "tanggalJatuhTempo" | "tanggalKembali"> & {
+    tanggalPinjam: string
+    tanggalJatuhTempo: string
+    tanggalKembali: string | null
+}
+type DataTersimpan = {
+    buku: Buku[]
+    anggota: Anggota[]
+    peminjaman: PeminjamanTersimpan[]
+    nomorPeminjaman: number
+}
+
+// Menyimpan data awal buku (seed) menggunakan array of object
+const daftarBuku: Buku[] = [
+    { id: "B001", judul: "Laskar Pelangi", pengarang: "Andrea Hirata", tahunTerbit: 2005, stok: 3, tersedia: true },
+    { id: "B002", judul: "Bumi", pengarang: "Tere Liye", tahunTerbit: 2014, stok: 2, tersedia: true },
+    { id: "B003", judul: "Negeri 5 Menara", pengarang: "Ahmad Fuadi", tahunTerbit: 2009, stok: 4, tersedia: true },
+    { id: "B004", judul: "Dilan 1990", pengarang: "Pidi Baiq", tahunTerbit: 2014, stok: 0, tersedia: false },
+    { id: "B005", judul: "Filosofi Teras", pengarang: "Henry Manampiring", tahunTerbit: 2018, stok: 5, tersedia: true },
+    { id: "B006", judul: "Sapiens", pengarang: "Yuval Noah Harari", tahunTerbit: 2011, stok: 1, tersedia: true }
+]
+
+// Menyimpan data awal anggota (seed)
+const daftarAnggota: Anggota[] = [
+    { id: "A001", nama: "Budi Santoso", kontak: "081234567890" },
+    { id: "A002", nama: "Siti Aminah", kontak: "082345678901" },
+    { id: "A003", nama: "Andi Wijaya", kontak: "andi@email.com" }
+]
+
+// Menyimpan seluruh transaksi peminjaman
+const daftarPeminjaman: Peminjaman[] = []
+
+// Menyimpan nomor transaksi berikutnya (nilainya berubah sehingga memakai let)
+let nomorPeminjaman: number = 1
+
+// Menyimpan nilai tetap aplikasi (tidak berubah sehingga memakai const)
+const FILE_DATA: string = "data.json"
+const DENDA_PER_HARI: number = 5000
+const MAKS_PERPANJANGAN: number = 2
+const MS_PER_HARI: number = 1000 * 60 * 60 * 24
