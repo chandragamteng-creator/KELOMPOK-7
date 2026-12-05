@@ -101,6 +101,41 @@ function formatKeterlambatan(hari: number): string {
      return Terlambat ${hari} hari (${minggu} minggu ${sisaHari} hari);
 }
 
+// ==========================================================
+// FUNGSI BANTU (PENCARIAN, TANGGAL, DAN HITUNGAN)
+// ==========================================================
+
+// Muhammad Rafi Dhiyaul Haq
+// Search: cari data berdasarkan ID
+// Fungsi untuk mencari buku berdasarkan kode (find)
+function cariBukuById(id: string): Buku | undefined {
+    // Kode dibersihkan dan diubah ke huruf besar agar tidak sensitif huruf
+    const idBersih: string = id.trim().toUpperCase();
+    return daftarBuku.find(buku => buku.id === idBersih);
+}
+
+// Fungsi untuk mencari anggota berdasarkan ID (find)
+function cariAnggotaById(id: string): Anggota | undefined {
+    const idBersih: string = id.trim().toUpperCase();
+    return daftarAnggota.find(anggota => anggota.id === idBersih);
+}
+
+// Fungsi untuk mengambil nama anggota dari ID (menangani data yang sudah dihapus)
+function namaAnggotaDari(id: string): string {
+    const anggota: Anggota | undefined = cariAnggotaById(id);
+    return anggota !== undefined ? anggota.nama : "(data anggota sudah dihapus)";
+}
+
+// Fungsi untuk mengambil judul buku dari kode (menangani data yang sudah dihapus)
+function judulBukuDari(id: string): string {
+    const buku: Buku | undefined = cariBukuById(id);
+    return buku !== undefined ? buku.judul : "(data buku sudah dihapus)";
+}
+
+
+
+
+
 
 
 
