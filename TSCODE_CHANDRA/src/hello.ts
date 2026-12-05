@@ -141,3 +141,47 @@ async function bacaTeksOpsional(pesan: string, nilaiLama: string): Promise<strin
     const teks: string = (await tanya(pesan)).trim();
     return teks === "" ? nilaiLama : teks;
 }
+
+// Chandra Solahudin Adhari
+// Validasi: input angka
+// Fungsi untuk membaca angka bulat yang valid dalam rentang minimal dan maksimal
+async function bacaAngka(pesan: string, minimal: number = 0, maksimal: number = Number.MAX_SAFE_INTEGER): Promise<number> {
+    while (true) {
+        const teks: string = (await tanya(pesan)).trim();
+        const angka: number = Number(teks);
+
+        // Validasi bertingkat: kosong, bukan angka, bukan bulat, di bawah minimal, di atas maksimal
+        if (teks === "") {
+            console.log("Input tidak boleh kosong. Silakan coba lagi.");
+        } else if (Number.isNaN(angka) || !Number.isInteger(angka)) {
+            console.log("Input harus berupa angka bulat yang valid.");
+        } else if (angka < minimal) {
+            console.log(`Angka tidak boleh kurang dari ${minimal}.`);
+        } else if (angka > maksimal) {
+            console.log(`Angka tidak boleh lebih dari ${maksimal}.`);
+        } else {
+            return angka;
+        }
+    }
+}
+
+// Fungsi untuk membaca angka opsional: jika dikosongkan maka nilai lama dipertahankan
+async function bacaAngkaOpsional(pesan: string, nilaiLama: number, minimal: number = 0, maksimal: number = Number.MAX_SAFE_INTEGER): Promise<number> {
+    while (true) {
+        const teks: string = (await tanya(pesan)).trim();
+
+        // Jika kosong, nilai lama dipertahankan
+        if (teks === "") {
+            return nilaiLama;
+        }
+
+        const angka: number = Number(teks);
+
+        // Validasi angka bulat dan rentang nilai
+        if (Number.isNaN(angka) || !Number.isInteger(angka) || angka < minimal || angka > maksimal) {
+            console.log(`Input harus berupa angka bulat antara ${minimal} dan ${maksimal}.`);
+        } else {
+            return angka;
+        }
+    }
+}
