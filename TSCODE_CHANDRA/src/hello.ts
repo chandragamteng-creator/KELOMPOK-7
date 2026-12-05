@@ -118,3 +118,26 @@ function parseTanggal(teks: string): Date | null {
 
     return valid ? tanggal : null;
 }
+
+// Chandra Solahudin Adhari
+// Validasi: input teks
+// Fungsi untuk membaca teks yang wajib diisi (diulang sampai tidak kosong)
+async function bacaTeks(pesan: string): Promise<string> {
+    // Perulangan while berjalan sampai pengguna mengisi teks
+    while (true) {
+        const teks: string = (await tanya(pesan)).trim();
+
+        // Memeriksa apakah input kosong
+        if (teks === "") {
+            console.log("Input tidak boleh kosong. Silakan coba lagi.");
+        } else {
+            return teks;
+        }
+    }
+}
+
+// Fungsi untuk membaca teks opsional: jika dikosongkan maka nilai lama dipertahankan
+async function bacaTeksOpsional(pesan: string, nilaiLama: string): Promise<string> {
+    const teks: string = (await tanya(pesan)).trim();
+    return teks === "" ? nilaiLama : teks;
+}
