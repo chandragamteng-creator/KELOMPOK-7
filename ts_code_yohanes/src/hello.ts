@@ -82,3 +82,76 @@ function tampilSemuaBuku(): void {
         console.log(\nTotal: ${daftarBuku.length} buku);
     }
 }
+// Yohanes Fetra Situmorang
+// Read anggota
+// Fungsi untuk menampilkan seluruh anggota dalam bentuk tabel
+function tampilSemuaAnggota(): void {
+    console.log("\n========== DAFTAR ANGGOTA ==========");
+
+    // Menangani data kosong
+    if (daftarAnggota.length === 0) {
+        console.log("Data anggota masih kosong.");
+    } else {
+        console.log("ID   | Nama                 | Kontak               | Pinjaman Aktif");
+
+        // Perulangan for...of untuk menampilkan setiap anggota
+        for (const anggota of daftarAnggota) {
+            console.log(
+                `${anggota.id.padEnd(4)} | ${anggota.nama.padEnd(20)} | ${anggota.kontak.padEnd(20)} | ` +
+                ${hitungPinjamanAktif(anggota.id)}
+            );
+        }
+        console.log(\nTotal: ${daftarAnggota.length} anggota);
+    }
+}
+
+// Yohanes Fetra Situmorang
+// Read detail data
+// Fungsi untuk menampilkan detail satu data berdasarkan kode/ID
+async function tampilDetail(): Promise<void> {
+    console.log("\n========== DETAIL DATA ==========");
+    console.log("1. Detail Buku");
+    console.log("2. Detail Anggota");
+    console.log("3. Detail Peminjaman");
+    const pilihan: string = (await tanya("Pilih jenis data (1-3): ")).trim();
+
+    switch (pilihan) {
+        case "1": {
+            // Mencari buku berdasarkan kode
+            const buku: Buku | undefined = cariBukuById(await bacaTeks("Masukkan kode buku: "));
+            if (buku !== undefined) {
+                cetakBuku(buku);
+            } else {
+                console.log("Data tidak ditemukan.");
+            }
+            break;
+        }
+
+        case "2": {
+            // Mencari anggota berdasarkan ID
+            const anggota: Anggota | undefined = cariAnggotaById(await bacaTeks("Masukkan ID anggota: "));
+            if (anggota !== undefined) {
+                cetakAnggota(anggota);
+            } else {
+                console.log("Data tidak ditemukan.");
+            }
+            break;
+        }
+
+        case "3": {
+            // Mencari transaksi berdasarkan nomor
+            const nomor: number = await bacaAngka("Masukkan ID transaksi: ", 1);
+            const transaksi: Peminjaman | undefined = daftarPeminjaman.find(data => data.id === nomor);
+            if (transaksi !== undefined) {
+                cetakPeminjaman(transaksi);
+            } else {
+                console.log("Data tidak ditemukan.");
+            }
+            break;
+        }
+
+        default:
+            console.log("Pilihan tidak valid.");
+            break;
+    }
+}
