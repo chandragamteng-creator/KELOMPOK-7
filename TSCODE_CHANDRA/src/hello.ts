@@ -6,7 +6,7 @@ import { stdin as input, stdout as output } from "node:process"
 
 import * as fs from "node:fs" // Mengimpor fs untuk membaca dan menulis file JSON
 
-const rl = readline.createInterface({ input, output }); // Membuat koneksi input dan output terminal
+const rl = readline.createInterface({ input, output }) // Membuat koneksi input dan output terminal
 
 function tanya(pesan: string): Promise<string> {
     return new Promise<string>(selesai => {
@@ -88,35 +88,35 @@ const MS_PER_HARI: number = 1000 * 60 * 60 * 24
 // Validasi: fungsi tanggal
 // Fungsi untuk mengubah tanggal menjadi format Indonesia (parameter + return string)
 function formatTanggal(tanggal: Date): string {
-    return tanggal.toLocaleDateString("id-ID");
+    return tanggal.toLocaleDateString("id-ID")
 }
 
 // Fungsi untuk menambah hari pada tanggal tanpa mengubah tanggal asli
 function tambahHari(tanggal: Date, jumlahHari: number): Date {
-    const hasil: Date = new Date(tanggal);
-    hasil.setDate(hasil.getDate() + jumlahHari);
-    return hasil;
+    const hasil: Date = new Date(tanggal)
+    hasil.setDate(hasil.getDate() + jumlahHari)
+    return hasil
 }
 
 // Fungsi untuk mengubah teks DD-MM-YYYY menjadi tanggal (null jika format salah)
 function parseTanggal(teks: string): Date | null {
     // Memeriksa format dengan ekspresi reguler
-    const cocok: RegExpMatchArray | null = teks.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+    const cocok: RegExpMatchArray | null = teks.match(/^(\d{2})-(\d{2})-(\d{4})$/)
     if (cocok === null) {
-        return null;
+        return null
     }
 
      // Mengambil hari, bulan, dan tahun dari teks
-    const hari: number = Number(cocok[1]);
-    const bulan: number = Number(cocok[2]);
-    const tahun: number = Number(cocok[3]);
+    const hari: number = Number(cocok[1])
+    const bulan: number = Number(cocok[2])
+    const tahun: number = Number(cocok[3])
 
     // Membuat tanggal lalu memastikan tidak berubah (misal 31-02 ditolak)
-    const tanggal: Date = new Date(tahun, bulan - 1, hari);
+    const tanggal: Date = new Date(tahun, bulan - 1, hari)
     const valid: boolean =
-        tanggal.getFullYear() === tahun && tanggal.getMonth() === bulan - 1 && tanggal.getDate() === hari;
+        tanggal.getFullYear() === tahun && tanggal.getMonth() === bulan - 1 && tanggal.getDate() === hari
 
-    return valid ? tanggal : null;
+    return valid ? tanggal : null
 }
 
 // Chandra Solahudin Adhari
@@ -125,21 +125,21 @@ function parseTanggal(teks: string): Date | null {
 async function bacaTeks(pesan: string): Promise<string> {
     // Perulangan while berjalan sampai pengguna mengisi teks
     while (true) {
-        const teks: string = (await tanya(pesan)).trim();
+        const teks: string = (await tanya(pesan)).trim()
 
         // Memeriksa apakah input kosong
         if (teks === "") {
-            console.log("Input tidak boleh kosong. Silakan coba lagi.");
+            console.log("Input tidak boleh kosong. Silakan coba lagi.")
         } else {
-            return teks;
+            return teks
         }
     }
 }
 
 // Fungsi untuk membaca teks opsional: jika dikosongkan maka nilai lama dipertahankan
 async function bacaTeksOpsional(pesan: string, nilaiLama: string): Promise<string> {
-    const teks: string = (await tanya(pesan)).trim();
-    return teks === "" ? nilaiLama : teks;
+    const teks: string = (await tanya(pesan)).trim()
+    return teks === "" ? nilaiLama : teks
 }
 
 // Chandra Solahudin Adhari
@@ -147,20 +147,20 @@ async function bacaTeksOpsional(pesan: string, nilaiLama: string): Promise<strin
 // Fungsi untuk membaca angka bulat yang valid dalam rentang minimal dan maksimal
 async function bacaAngka(pesan: string, minimal: number = 0, maksimal: number = Number.MAX_SAFE_INTEGER): Promise<number> {
     while (true) {
-        const teks: string = (await tanya(pesan)).trim();
-        const angka: number = Number(teks);
+        const teks: string = (await tanya(pesan)).trim()
+        const angka: number = Number(teks)
 
         // Validasi bertingkat: kosong, bukan angka, bukan bulat, di bawah minimal, di atas maksimal
         if (teks === "") {
-            console.log("Input tidak boleh kosong. Silakan coba lagi.");
+            console.log("Input tidak boleh kosong. Silakan coba lagi.")
         } else if (Number.isNaN(angka) || !Number.isInteger(angka)) {
-            console.log("Input harus berupa angka bulat yang valid.");
+            console.log("Input harus berupa angka bulat yang valid.")
         } else if (angka < minimal) {
-            console.log(`Angka tidak boleh kurang dari ${minimal}.`);
+            console.log(`Angka tidak boleh kurang dari ${minimal}.`)
         } else if (angka > maksimal) {
-            console.log(`Angka tidak boleh lebih dari ${maksimal}.`);
+            console.log(`Angka tidak boleh lebih dari ${maksimal}.`)
         } else {
-            return angka;
+            return angka
         }
     }
 }
@@ -168,20 +168,56 @@ async function bacaAngka(pesan: string, minimal: number = 0, maksimal: number = 
 // Fungsi untuk membaca angka opsional: jika dikosongkan maka nilai lama dipertahankan
 async function bacaAngkaOpsional(pesan: string, nilaiLama: number, minimal: number = 0, maksimal: number = Number.MAX_SAFE_INTEGER): Promise<number> {
     while (true) {
-        const teks: string = (await tanya(pesan)).trim();
+        const teks: string = (await tanya(pesan)).trim()
 
         // Jika kosong, nilai lama dipertahankan
         if (teks === "") {
-            return nilaiLama;
+            return nilaiLama
         }
 
-        const angka: number = Number(teks);
+        const angka: number = Number(teks)
 
         // Validasi angka bulat dan rentang nilai
         if (Number.isNaN(angka) || !Number.isInteger(angka) || angka < minimal || angka > maksimal) {
-            console.log(`Input harus berupa angka bulat antara ${minimal} dan ${maksimal}.`);
+            console.log(`Input harus berupa angka bulat antara ${minimal} dan ${maksimal}.`)
         } else {
-            return angka;
+            return angka
+        }
+    }
+}
+
+// Chandra Solahudin Adhari
+// Validasi: input tanggal dan konfirmasi
+// Fungsi untuk membaca tanggal format DD-MM-YYYY (kosong berarti hari ini)
+async function bacaTanggalOpsional(pesan: string): Promise<Date> {
+    while (true) {
+        const teks: string = (await tanya(pesan)).trim()
+
+        // Jika kosong, memakai tanggal hari ini
+        if (teks === "") {
+            return new Date()
+        }
+
+        // Memvalidasi format tanggal
+        const tanggal: Date | null = parseTanggal(teks)
+        if (tanggal !== null) {
+            return tanggal
+        }
+        console.log("Format tanggal salah atau tanggal tidak ada. Gunakan DD-MM-YYYY.")
+    }
+}
+
+// Fungsi untuk meminta konfirmasi Y/N (diulang sampai jawaban valid)
+async function bacaKonfirmasi(pesan: string): Promise<boolean> {
+    while (true) {
+        const jawaban: string = (await tanya(pesan)).trim().toLowerCase()
+
+        if (jawaban === "y") {
+            return true
+        } else if (jawaban === "n") {
+            return false
+        } else {
+            console.log("Jawaban tidak valid. Ketik Y atau N.")
         }
     }
 }
