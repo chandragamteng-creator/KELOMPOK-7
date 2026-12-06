@@ -105,3 +105,83 @@ function parseTanggal(teks: string): Date | null {
     if (cocok === null) {
         return null;
     }
+
+     // Mengambil hari, bulan, dan tahun dari teks
+    const hari: number = Number(cocok[1]);
+    const bulan: number = Number(cocok[2]);
+    const tahun: number = Number(cocok[3]);
+
+    // Membuat tanggal lalu memastikan tidak berubah (misal 31-02 ditolak)
+    const tanggal: Date = new Date(tahun, bulan - 1, hari);
+    const valid: boolean =
+        tanggal.getFullYear() === tahun && tanggal.getMonth() === bulan - 1 && tanggal.getDate() === hari;
+
+    return valid ? tanggal : null;
+}
+
+// Chandra Solahudin Adhari
+// Validasi: input teks
+// Fungsi untuk membaca teks yang wajib diisi (diulang sampai tidak kosong)
+async function bacaTeks(pesan: string): Promise<string> {
+    // Perulangan while berjalan sampai pengguna mengisi teks
+    while (true) {
+        const teks: string = (await tanya(pesan)).trim();
+
+        // Memeriksa apakah input kosong
+        if (teks === "") {
+            console.log("Input tidak boleh kosong. Silakan coba lagi.");
+        } else {
+            return teks;
+        }
+    }
+}
+
+// Fungsi untuk membaca teks opsional: jika dikosongkan maka nilai lama dipertahankan
+async function bacaTeksOpsional(pesan: string, nilaiLama: string): Promise<string> {
+    const teks: string = (await tanya(pesan)).trim();
+    return teks === "" ? nilaiLama : teks;
+}
+
+// Chandra Solahudin Adhari
+// Validasi: input angka
+// Fungsi untuk membaca angka bulat yang valid dalam rentang minimal dan maksimal
+async function bacaAngka(pesan: string, minimal: number = 0, maksimal: number = Number.MAX_SAFE_INTEGER): Promise<number> {
+    while (true) {
+        const teks: string = (await tanya(pesan)).trim();
+        const angka: number = Number(teks);
+
+        // Validasi bertingkat: kosong, bukan angka, bukan bulat, di bawah minimal, di atas maksimal
+        if (teks === "") {
+            console.log("Input tidak boleh kosong. Silakan coba lagi.");
+        } else if (Number.isNaN(angka) || !Number.isInteger(angka)) {
+            console.log("Input harus berupa angka bulat yang valid.");
+        } else if (angka < minimal) {
+            console.log(`Angka tidak boleh kurang dari ${minimal}.`);
+        } else if (angka > maksimal) {
+            console.log(`Angka tidak boleh lebih dari ${maksimal}.`);
+        } else {
+            return angka;
+        }
+    }
+}
+
+// Fungsi untuk membaca angka opsional: jika dikosongkan maka nilai lama dipertahankan
+async function bacaAngkaOpsional(pesan: string, nilaiLama: number, minimal: number = 0, maksimal: number = Number.MAX_SAFE_INTEGER): Promise<number> {
+    while (true) {
+        const teks: string = (await tanya(pesan)).trim();
+
+        // Jika kosong, nilai lama dipertahankan
+        if (teks === "") {
+            return nilaiLama;
+        }
+
+        const angka: number = Number(teks);
+
+        // Validasi angka bulat dan rentang nilai
+        if (Number.isNaN(angka) || !Number.isInteger(angka) || angka < minimal || angka > maksimal) {
+            console.log(`Input harus berupa angka bulat antara ${minimal} dan ${maksimal}.`);
+        } else {
+            return angka;
+        }
+    }
+}
