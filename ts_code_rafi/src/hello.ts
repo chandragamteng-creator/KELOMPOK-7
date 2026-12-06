@@ -185,6 +185,57 @@ async function hapusBuku(): Promise<void> {
     }
 }
 
+// Muhammad Rafi Dhiyaul Haq
+// Delete anggota
+// Fungsi untuk menghapus anggota berdasarkan ID dengan konfirmasi Y/N
+async function hapusAnggota(): Promise<void> {
+    console.log("\n========== HAPUS ANGGOTA ==========");
+
+    // Menangani data kosong
+    if (daftarAnggota.length === 0) {
+        console.log("Data anggota masih kosong.");
+        return;
+    }   
+
+     // Mencari posisi anggota di dalam array menggunakan findIndex
+     const kode: string = (await bacaTeks("Masukkan ID anggota yang dihapus: 
+")).toUpperCase();
+    const indeks: number = daftarAnggota.findIndex(anggota => anggota.id === kode);
+
+    if (indeks === -1) {
+        console.log("Anggota dengan ID tersebut tidak ditemukan.");
+        return;
+    }   
+
+    // Cek keterkaitan: anggota dengan peminjaman aktif tidak boleh dihapus
+    if (hitungPinjamanAktif(kode) > 0) {
+        console.log("Anggota tidak dapat dihapus karena masih memiliki peminjaman aktif.");
+        return;
+    }   
+
+    // Mengambil anggota pada posisi tersebut dan memastikan datanya ada
+    const anggotaDihapus: Anggota | undefined = daftarAnggota[indeks];
+    if (anggotaDihapus === undefined) {
+        console.log("Anggota dengan ID tersebut tidak ditemukan.");
+        return;
+    }   
+
+    // Menampilkan data lalu meminta konfirmasi
+    cetakAnggota(anggotaDihapus);
+    const yakin: boolean = await bacaKonfirmasi("\nYakin hapus anggota ini? (Y/N): ");
+
+    // Menghapus data dari array menggunakan splice jika dikonfirmasi
+    if (yakin) {
+        daftarAnggota.splice(indeks, 1);
+        simpanData();
+        console.log("Anggota berhasil dihapus.");
+    } else {
+        console.log("Penghapusan dibatalkan.");
+    }
+}
+
+
+
 
 
 
