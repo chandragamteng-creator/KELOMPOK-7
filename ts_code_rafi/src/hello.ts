@@ -309,6 +309,51 @@ async function cariAnggota(): Promise<void> {
     }   
 }
 
+// Muhammad Rafi Dhiyaul Haq
+// Search riwayat
+// Fungsi untuk mencari riwayat peminjaman milik satu anggota atau satu buku
+async function cariRiwayat(): Promise<void> {
+    console.log("\n========== CARI RIWAYAT PEMINJAMAN ==========");
+    console.log("1. Berdasarkan anggota");
+    console.log("2. Berdasarkan buku");
+    const pilihan: string = (await tanya("Pilih (1-2): ")).trim();
+
+    switch (pilihan) {
+        case "1":
+            // Mencari anggota lalu menyaring peminjamannya
+            const anggota: Anggota | undefined = cariAnggotaById(await bacaTeks("Masukkan ID anggota: "));
+            if (anggota !== undefined) {
+                const hasil: Peminjaman[] = daftarPeminjaman.filter(data => data.idAnggota === anggota.id);
+                tampilTabelPeminjaman(hasil, RIWAYAT ${anggota.nama.toUpperCase()}, "Anggota ini belum pernah meminjam.");
+            } else {
+                console.log("Data tidak ditemukan.");
+            }
+            break;
+        }
+
+        case "2": {
+            // Mencari buku lalu menyaring peminjamannya
+            const buku: Buku | undefined = cariBukuById(await bacaTeks("Masukkan kode buku: "));
+            if (buku !== undefined) {
+                 const hasil: Peminjaman[] = daftarPeminjaman.filter(data => data.idBuku === buku.id);
+                 tampilTabelPeminjaman(hasil, RIWAYAT ${buku.judul.toUpperCase()}, "Buku ini belum pernah dipinjam.");
+            } else {
+                console.log("Data tidak ditemukan.");
+            }
+            break;
+        }
+
+        default:
+            console.log("Pilihan tidak valid.");
+            break;
+    }
+}
+
+
+
+
+
+
 
 
 
