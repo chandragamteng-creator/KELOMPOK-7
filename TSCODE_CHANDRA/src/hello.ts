@@ -221,3 +221,24 @@ async function bacaKonfirmasi(pesan: string): Promise<boolean> {
         }
     }
 }
+
+// Chandra Solahudin Adhari
+// Validasi: input ID unik dan filter
+// Fungsi untuk membaca ID baru yang belum terdaftar (cek duplikasi)
+async function bacaIdUnik(pesan: string, sudahAda: (id: string) => boolean): Promise<string> {
+    let idBaru: string = "";
+    let idValid: boolean = false;
+
+    // Perulangan do...while berjalan sampai ID belum dipakai
+    do {
+        idBaru = (await bacaTeks(pesan)).toUpperCase();
+
+        if (sudahAda(idBaru)) {
+            console.log(`ID ${idBaru} sudah terdaftar. Gunakan ID lain.`);
+        } else {
+            idValid = true;
+        }
+    } while (!idValid);
+
+    return idBaru;
+}
