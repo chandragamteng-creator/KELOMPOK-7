@@ -242,3 +242,36 @@ async function bacaIdUnik(pesan: string, sudahAda: (id: string) => boolean): Pro
 
     return idBaru;
 }
+
+// Fungsi untuk membaca filter tambahan pencarian (1 = semua, 2 dan 3 = filter)
+async function bacaFilter(label2: string, label3: string): Promise<number> {
+    // Menampilkan pilihan filter
+    console.log("\nFilter tambahan:");
+    console.log("1. Semua");
+    console.log(`2. ${label2}`);
+    console.log(`3. ${label3}`);
+    const pilihan: string = (await tanya("Pilih filter (1-3): ")).trim();
+
+    // Menentukan filter menggunakan switch
+    let filter: number = 1;
+
+    switch (pilihan) {
+        case "1":
+            filter = 1;
+            break;
+
+        case "2":
+            filter = 2;
+            break;
+
+        case "3":
+            filter = 3;
+            break;
+
+        default:
+            console.log("Pilihan filter tidak valid, memakai filter Semua.");
+            break;
+    }
+
+    return filter;
+}
