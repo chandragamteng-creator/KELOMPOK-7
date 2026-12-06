@@ -18,3 +18,4 @@
 |---|---|
 |  Chandra Solahudin Adhari <br> 263140707111106 <br> [@chandragamteng-creator](https://github.com/chandragamteng-creator) | 1. 1.3 Membuat Pattern Recognition. <br> 2. 1.5 Algorithm Thinking (Menu Utama).
 |  Muhammad Rafi Dhiyaul Haq <br> 263140707111105 <br> [mrafidhiyaulhaq756-creator](https://github.com/mrafidhiyaulhaq756-bot) | 1. Membuat Abstraction. <br> 2. 2.1 Membuat flow chart. |
+|  Yohanes Fetra Situmorang  <br> 263140707111095 <br> [yohanesfetras](https://github.com/yohanesfetras) | 1. Menu Utama. <br> 2. 3.3 Screenshot menu utama
