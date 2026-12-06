@@ -275,3 +275,146 @@ async function bacaFilter(label2: string, label3: string): Promise<number> {
 
     return filter;
 }
+
+// Chandra Solahudin Adhari
+// Create buku
+// Fungsi untuk menambah buku baru dengan validasi input
+async function tambahBuku(): Promise<void> {
+    console.log("\n========== TAMBAH BUKU ==========");
+
+    // Meminta data buku dengan validasi
+    const id: string = await bacaIdUnik("Kode buku unik (contoh B007): ", kode => cariBukuById(kode) !== undefined);
+    const judul: string = await bacaTeks("Judul buku    : ");
+    const pengarang: string = await bacaTeks("Pengarang     : ");
+    const tahunTerbit: number = await bacaAngka("Tahun terbit  : ", 1000, new Date().getFullYear());
+    const stok: number = await bacaAngka("Jumlah stok   : ", 0);
+
+    // Membuat objek buku baru
+    const bukuBaru: Buku = { id, judul, pengarang, tahunTerbit, stok, tersedia: stok > 0 };
+
+    // Menyimpan buku baru ke dalam array menggunakan push
+    daftarBuku.push(bukuBaru);
+    simpanData();
+
+    console.log("\nBuku berhasil ditambahkan.");
+    cetakBuku(bukuBaru);
+}
+
+// Chandra Solahudin Adhari
+// Create anggota
+// Fungsi untuk menambah anggota baru dengan validasi input
+async function tambahAnggota(): Promise<void> {
+    console.log("\n========== TAMBAH ANGGOTA ==========");
+
+    // Meminta data anggota dengan validasi
+    const id: string = await bacaIdUnik("ID anggota unik (contoh A004): ", kode => cariAnggotaById(kode) !== undefined);
+    const nama: string = await bacaTeks("Nama lengkap  : ");
+    const kontak: string = await bacaTeks("Kontak (HP/email): ");
+
+    // Membuat dan menyimpan anggota baru menggunakan push
+    const anggotaBaru: Anggota = { id, nama, kontak };
+    daftarAnggota.push(anggotaBaru);
+    simpanData();
+
+    console.log("\nAnggota berhasil ditambahkan.");
+    cetakAnggota(anggotaBaru);
+}
+
+// Chandra Solahudin Adhari
+// Create peminjaman
+// Fungsi untuk mencatat peminjaman baru
+async function pinjamBuku(): Promise<void> {
+    console.log("\n========== CATAT PEMINJAMAN BARU ==========");
+
+    // Meminta ID anggota dan kode buku
+    const idAnggota: string = await bacaTeks("ID anggota peminjam: ");
+    const idBuku: string = await bacaTeks("Kode buku         : ");
+
+    // Mencari anggota dan buku
+    const anggota: Anggota | undefined = cariAnggotaById(idAnggota);
+    const buku: Buku | undefined = cariBukuById(idBuku);
+
+    // Nested IF tingkat pertama: memeriksa keberadaan anggota
+    if (anggota !== undefined) {
+
+        // Nested IF tingkat kedua: memeriksa keberadaan buku
+        if (buku !== undefined) {
+
+            // Nested IF tingkat ketiga: memeriksa stok buku
+            if (buku.stok > 0) {
+
+                // Meminta tanggal pinjam (kosong = hari ini) dan memvalidasi formatnya
+                const tanggalPinjam: Date = await bacaTanggalOpsional("Tanggal pinjam DD-MM-YYYY (Enter = hari ini): ");
+
+                // Menampilkan pilihan durasi
+                console.log("\nPilihan Durasi Peminjaman:");
+                console.log("1. 3 Hari");
+                console.log("2. 7 Hari");
+                console.log("3. 14 Hari");
+                const pilihanDurasi: string = (await tanya("Pilih durasi (1-3): ")).trim();
+
+                // Menentukan lama peminjaman menggunakan switch
+                let durasiHari: number = 0;
+
+                switch (pilihanDurasi) {
+                    case "1":
+                        durasiHari = 3;
+                        break;
+
+                    case "2":
+                        durasiHari = 7;
+                        break;
+
+                    case "3":
+                        durasiHari = 14;
+                        break;
+
+                    default:
+                        console.log("Pilihan durasi tidak valid.");
+                        break;
+                }
+
+                // Memastikan durasi valid sebelum transaksi dibuat
+                if (durasiHari > 0) {
+                    // Membuat data transaksi peminjaman
+                    const transaksi: Peminjaman = {
+                        id: nomorPeminjaman,
+                        idAnggota: anggota.id,
+                        idBuku: buku.id,
+                        tanggalPinjam: tanggalPinjam,
+                        tanggalJatuhTempo: tambahHari(tanggalPinjam, durasiHari),
+                        tanggalKembali: null,
+                        jumlahPerpanjangan: 0,
+                        denda: 0,
+                        status: false
+                    };
+
+                    // Menyimpan transaksi menggunakan push
+                    daftarPeminjaman.push(transaksi);
+
+                    // Mengurangi stok buku menggunakan compound operator -=
+                    buku.stok -= 1;
+                    perbaruiStatusTersedia(buku);
+
+                    // Menambah nomor transaksi menggunakan compound operator +=
+                    nomorPeminjaman += 1;
+                    simpanData();
+
+                    console.log("\n===== PEMINJAMAN BERHASIL DICATAT =====");
+                    cetakPeminjaman(transaksi);
+                } else {
+                    console.log("Peminjaman dibatalkan karena durasi tidak valid.");
+                }
+
+            } else {
+                console.log("Maaf, stok buku sedang habis.");
+            }
+
+        } else {
+            console.log("Buku dengan kode tersebut tidak ditemukan.");
+        }
+
+    } else {
+        console.log("Anggota dengan ID tersebut tidak ditemukan.");
+    }
+}
