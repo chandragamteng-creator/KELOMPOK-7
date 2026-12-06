@@ -11,7 +11,7 @@
 |  Chandra Solahudin Adhari <br> 263140707111106 <br> [@chandragamteng-creator](https://github.com/chandragamteng-creator) | 1. Menentukan judul/tema proyek pada halaman sampul. <br> 2. 1.1 Deskripsi Masalah : Menjelaskan studi kasus, permasalahan yang ada, dan alasan aplikasi dibuat. <br> 3. 1.2 Decomposition : Menjelaskan proses utama aplikasi dan creat ( menambahkan data buku dan atau pengunjung perpustakaan). |
 |  Muhammad Rafi Dhiyaul Haq <br> 263140707111105 <br> [mrafidhiyaulhaq756-creator](https://github.com/mrafidhiyaulhaq756-bot) | Pengecekan pada laporan yang tidak sesuai Progres. <br> 1. Mengoreksi 1.1 Deskripsi Masalah : Melihat fokus masalah dan mengoreksi penulisan seperti EYD. <br> 2. 1.2 Decomposition : Mengoreksi proses utama Aplikasi peminjaman buku perpustakaan.
 |  Yohanes Fetra Situmorang <br> 263140707111095 <br> [@yohanesfetras](https://github.com/yohanesfetras). | 1. 3.2 Menyusun rencana pembagian tugas anggota. <br> 2. 1.2 Decompotition : Menjelaskan proses utama aplikasi dan creat ( menambahkan data buku dan atau pengunjung perpustakaan). |
-testing
+
 ### PROGRES 2, Jum'at 27 November 2026
 
 |  Anggota  |  Pembagian Tugas  |
@@ -19,5 +19,3 @@ testing
 |  Chandra Solahudin Adhari <br> 263140707111106 <br> [@chandragamteng-creator](https://github.com/chandragamteng-creator) | 1. 1.3 Membuat Pattern Recognition. <br> 2. 1.5 Algorithm Thinking (Menu Utama).
 |  Muhammad Rafi Dhiyaul Haq <br> 263140707111105 <br> [mrafidhiyaulhaq756-creator](https://github.com/mrafidhiyaulhaq756-bot) | 1. Membuat Abstraction. <br> 2. 2.1 Membuat flow chart. |
 |  Yohanes Fetra Situmorang  <br> 263140707111095 <br> [yohanesfetras](https://github.com/yohanesfetras) | 1. Menu Utama. <br> 2. 3.3 Screenshot menu utama
-
-contoh
