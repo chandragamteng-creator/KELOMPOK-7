@@ -155,3 +155,40 @@ async function tampilDetail(): Promise<void> {
             break;
     }
 }
+// Yohanes Fetra Situmorang
+// Update buku
+// Fungsi untuk mengubah data buku berdasarkan kode
+async function ubahBuku(): Promise<void> {
+    console.log("\n========== UBAH DATA BUKU ==========");
+
+    // Menangani data kosong
+    if (daftarBuku.length === 0) {
+        console.log("Data buku masih kosong.");
+        return;
+    }
+
+    // Mencari buku berdasarkan kode
+    const buku: Buku | undefined = cariBukuById(await bacaTeks("Masukkan kode buku yang diubah: "));
+    if (buku === undefined) {
+        console.log("Buku dengan kode tersebut tidak ditemukan.");
+        return;
+    }
+
+    // Menampilkan nilai lama terlebih dahulu
+    console.log("\nData saat ini:");
+    cetakBuku(buku);
+    console.log("\nTekan Enter jika tidak ingin mengubah kolom.");
+
+    // Meminta nilai baru untuk setiap kolom (boleh dilewati)
+    buku.judul = await bacaTeksOpsional(`Judul baru [${buku.judul}]: `, buku.judul);
+    buku.pengarang = await bacaTeksOpsional(`Pengarang baru [${buku.pengarang}]: `, buku.pengarang);
+    buku.tahunTerbit = await bacaAngkaOpsional(`Tahun baru [${buku.tahunTerbit}]: `, buku.tahunTerbit, 1000, new Date().getFullYear());
+    buku.stok = await bacaAngkaOpsional(`Stok baru [${buku.stok}]: `, buku.stok, 0);
+
+    // Menyesuaikan status tersedia dengan stok terbaru
+    perbaruiStatusTersedia(buku);
+    simpanData();
+
+    console.log("\nData buku berhasil diubah.");
+    cetakBuku(buku);
+}
