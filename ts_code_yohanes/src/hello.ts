@@ -52,3 +52,33 @@ function tampilTabelPeminjaman(data: Peminjaman[], judul: string, pesanKosong: s
         console.log(\nTotal: ${data.length} transaksi);
     }
 }
+// Yohanes Fetra Situmorang
+// Read buku
+// Fungsi untuk menampilkan seluruh buku dalam bentuk tabel
+function tampilSemuaBuku(): void {
+    console.log("\n========== DAFTAR BUKU ==========");
+
+    // Menangani data kosong
+    if (daftarBuku.length === 0) {
+        console.log("Data buku masih kosong.");
+    } else {
+        console.log("No | Kode | Judul                | Pengarang            | Tahun | Stok | Status");
+
+        // Perulangan for klasik untuk menampilkan setiap buku
+        for (let i = 0; i < daftarBuku.length; i++) {
+            const buku: Buku | undefined = daftarBuku[i];
+
+            // Melewati posisi kosong agar aman dari nilai undefined
+            if (buku === undefined) {
+                continue;
+            }
+
+            console.log(
+                `${String(i + 1).padEnd(2)} | ${buku.id.padEnd(4)} | ${buku.judul.padEnd(20)} | ` +
+                `${buku.pengarang.padEnd(20)} | ${String(buku.tahunTerbit).padEnd(5)} | ` +
+                ${String(buku.stok).padEnd(4)} | ${buku.tersedia ? "Tersedia" : "Habis"}
+            );
+        }
+        console.log(\nTotal: ${daftarBuku.length} buku);
+    }
+}
