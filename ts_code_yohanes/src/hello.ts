@@ -192,3 +192,76 @@ async function ubahBuku(): Promise<void> {
     console.log("\nData buku berhasil diubah.");
     cetakBuku(buku);
 }
+// Yohanes Fetra Situmorang
+// Update pengembalian
+// Fungsi untuk memproses pengembalian buku dan menghitung denda
+async function kembalikanBuku(): Promise<void> {
+    console.log("\n========== PENGEMBALIAN BUKU ==========");
+
+    // Meminta nomor transaksi (angka valid dan tidak negatif)
+    const nomor: number = await bacaAngka("Masukkan ID transaksi: ", 1);
+    const transaksi: Peminjaman | undefined = daftarPeminjaman.find(data => data.id === nomor);
+
+    // Memeriksa apakah transaksi ditemukan dan belum dikembalikan
+    if (transaksi !== undefined && !transaksi.status) {
+        // Meminta tanggal kembali (kosong = hari ini) dan memvalidasi formatnya
+        const tanggalKembali: Date = await bacaTanggalOpsional("Tanggal kembali DD-MM-YYYY (Enter = hari ini): ");
+
+        // Menghitung keterlambatan dan denda
+        const hariTerlambat: number = hitungHariTerlambat(transaksi.tanggalJatuhTempo, tanggalKembali);
+
+        // Mengubah data transaksi
+        transaksi.status = true;
+        transaksi.tanggalKembali = tanggalKembali;
+        transaksi.denda = hitungDenda(hariTerlambat);
+
+        // Menambahkan kembali stok buku jika bukunya masih ada
+        const buku: Buku | undefined = cariBukuById(transaksi.idBuku);
+        if (buku !== undefined) {
+            buku.stok += 1;
+            perbaruiStatusTersedia(buku);
+        }
+        simpanData();
+
+        console.log("\n===== BUKTI PENGEMBALIAN BUKU =====");
+        cetakPeminjaman(transaksi);
+        console.log(Keterangan    : ${formatKeterlambatan(hariTerlambat)});
+    } else {
+        console.log("Transaksi tidak ditemukan atau buku sudah dikembalikan.");
+    }
+}
+
+// Yohanes Fetra Situmorang
+// Update perpanjangan
+// Fungsi untuk memperpanjang peminjaman (memperbarui tanggal jatuh tempo)
+async function perpanjangPeminjaman(): Promise<void> {
+    console.log("\n========== PERPANJANG PEMINJAMAN ==========");
+
+    // Meminta nomor transaksi
+    const nomor: number = await bacaAngka("Masukkan ID transaksi: ", 1);
+    const transaksi: Peminjaman | undefined = daftarPeminjaman.find(data => data.id === nomor);
+
+    // Memeriksa transaksi dan aturan perpanjangan satu per satu
+    if (transaksi === undefined || transaksi.status) {
+        console.log("Transaksi tidak ditemukan atau buku sudah dikembalikan.");
+    } else if (hitungHariTerlambat(transaksi.tanggalJatuhTempo, new Date()) > 0) {
+        console.log("Peminjaman sudah terlambat dan tidak dapat diperpanjang.");
+    } else if (transaksi.jumlahPerpanjangan >= MAKS_PERPANJANGAN) {
+        console.log(Perpanjangan sudah mencapai batas maksimal (${MAKS_PERPANJANGAN}x).);
+    } else {
+        // Meminta jumlah minggu perpanjangan (1 atau 2 minggu)
+        const minggu: number = await bacaAngka("Perpanjang berapa minggu (1-2): ", 1, 2);
+
+        // Menghitung tambahan hari menggunakan compound operator *=
+        let tambahan: number = 7;
+        tambahan *= minggu;
+
+        // Memperbarui tanggal jatuh tempo dan jumlah perpanjangan (+=)
+        transaksi.tanggalJatuhTempo = tambahHari(transaksi.tanggalJatuhTempo, tambahan);
+        transaksi.jumlahPerpanjangan += 1;
+        simpanData();
+
+        console.log(\nPeminjaman diperpanjang ${tambahan} hari.);
+        cetakPeminjaman(transaksi);
+    }
+}
