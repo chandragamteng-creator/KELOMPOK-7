@@ -234,6 +234,53 @@ async function hapusAnggota(): Promise<void> {
     }
 }
 
+// ==========================================================
+// FITUR SEARCH (KATA KUNCI + FILTER)
+// ==========================================================
+
+// Muhammad Rafi Dhiyaul Haq
+// Search buku
+// Fungsi untuk mengambil teks buku sesuai kriteria pencarian (return string)
+function ambilTeksBuku(buku: Buku, kriteria: string): string {
+    // Menentukan kolom yang dicari menggunakan switch
+    switch (kriteria) { 
+        case "judul":
+            return buku.judul;
+
+        case "pengarang":
+            return buku.pengarang;
+
+        default:
+            return buku.id;
+    }
+}
+
+// Fungsi untuk mencari buku berdasarkan judul, pengarang, atau kode
+async function cariBuku(kriteria: string): Promise<void> {
+    console.log(\n========== CARI BUKU BERDASARKAN ${kriteria.toUpperCase()} ==========);
+
+    // Meminta kata kunci dan filter status
+    const kataKunci: string = (await bacaTeks("Masukkan kata kunci: ")).toLowerCase();
+    const filter: number = await bacaFilter("Hanya yang tersedia", "Hanya yang tidak tersedia");
+
+    // Menyaring data menggunakan filter (kata kunci tanpa membedakan huruf besar/kecil)
+    const hasil: Buku[] = daftarBuku.filter(buku => {
+        const cocokKata: boolean = ambilTeksBuku(buku, 
+kriteria).toLowerCase().includes(kataKunci);
+        const cocokStatus: boolean =
+            filter === 1 || (filter === 2 && buku.tersedia) || (filter === 3 && !buku.tersedia);
+        return cocokKata && cocokStatus;
+    });
+
+    // Menampilkan jumlah dan hasil pencarian
+    console.log(\nDitemukan ${hasil.length} data.);
+    if (hasil.length === 0) {
+        console.log("Data tidak ditemukan.");
+    } else {
+        hasil.forEach(buku => cetakBuku(buku));
+    }
+}
+
 
 
 
