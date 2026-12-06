@@ -1,5 +1,5 @@
 {
-  "name": "ts_code_yohanes",
+  "name": "latihan6",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -11,7 +11,7 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.5",
     "typescript": "^7.0.2"
   }
 }
