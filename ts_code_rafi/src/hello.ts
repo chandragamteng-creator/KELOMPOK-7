@@ -281,6 +281,37 @@ kriteria).toLowerCase().includes(kataKunci);
     }
 }
 
+// Muhammad Rafi Dhiyaul Haq
+// Search anggota
+// Fungsi untuk mencari anggota berdasarkan nama
+async function cariAnggota(): Promise<void> {
+    console.log("\n========== CARI ANGGOTA BERDASARKAN NAMA ==========");
+
+    // Meminta kata kunci dan filter status peminjaman
+    const kataKunci: string = (await bacaTeks("Masukkan kata kunci nama: 
+")).toLowerCase();
+    const filter: number = await bacaFilter("Hanya yang sedang meminjam", "Hanya yang tidak sedang meminjam");
+
+    // Menyaring data menggunakan filter
+    const hasil: Anggota[] = daftarAnggota.filter(anggota => {
+        const cocokKata: boolean = anggota.nama.toLowerCase().includes(kataKunci);
+        const aktif: number = hitungPinjamanAktif(anggota.id);
+        const cocokStatus: boolean = filter === 1 || (filter === 2 && aktif > 0) || (filter === 3 && aktif === 0);
+        return cocokKata && cocokStatus;
+    });
+
+    // Menampilkan jumlah dan hasil pencarian
+    console.log(\nDitemukan ${hasil.length} data.);
+    if (hasil.length === 0) {
+        console.log("Data tidak ditemukan.");
+    } else {
+        hasil.forEach(anggota => cetakAnggota(anggota));
+    }   
+}
+
+
+
+
 
 
 
