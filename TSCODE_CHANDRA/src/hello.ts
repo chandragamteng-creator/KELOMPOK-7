@@ -418,3 +418,165 @@ async function pinjamBuku(): Promise<void> {
         console.log("Anggota dengan ID tersebut tidak ditemukan.");
     }
 }
+
+// Chandra Solahudin Adhari
+// Menu utama: submenu
+// Submenu Tambah (Create)
+async function menuTambah(): Promise<void> {
+    console.log("\n--- TAMBAH DATA ---");
+    console.log("1. Tambah Buku");
+    console.log("2. Tambah Anggota");
+    console.log("3. Catat Peminjaman Baru");
+    const pilihan: string = (await tanya("Pilih (1-3): ")).trim();
+
+    switch (pilihan) {
+        case "1":
+            await tambahBuku();
+            break;
+
+        case "2":
+            await tambahAnggota();
+            break;
+
+        case "3":
+            await pinjamBuku();
+            break;
+
+        default:
+            console.log("Pilihan tidak valid.");
+            break;
+    }
+}
+
+// Submenu Lihat (Read)
+async function menuLihat(): Promise<void> {
+    console.log("\n--- LIHAT DATA ---");
+    console.log("1. Semua Buku");
+    console.log("2. Semua Anggota");
+    console.log("3. Semua Peminjaman");
+    console.log("4. Peminjaman Aktif");
+    console.log("5. Detail Satu Data (berdasarkan kode/ID)");
+    const pilihan: string = (await tanya("Pilih (1-5): ")).trim();
+
+    switch (pilihan) {
+        case "1":
+            tampilSemuaBuku();
+            break;
+
+        case "2":
+            tampilSemuaAnggota();
+            break;
+
+        case "3":
+            tampilTabelPeminjaman(daftarPeminjaman, "SEMUA PEMINJAMAN", "Belum ada transaksi peminjaman.");
+            break;
+
+        case "4":
+            // Menyaring hanya transaksi yang belum dikembalikan
+            tampilTabelPeminjaman(
+                daftarPeminjaman.filter(data => !data.status),
+                "PEMINJAMAN AKTIF",
+                "Tidak ada peminjaman aktif."
+            );
+            break;
+
+        case "5":
+            await tampilDetail();
+            break;
+
+        default:
+            console.log("Pilihan tidak valid.");
+            break;
+    }
+}
+
+// Submenu Ubah (Update)
+async function menuUbah(): Promise<void> {
+    console.log("\n--- UBAH DATA ---");
+    console.log("1. Ubah Data Buku");
+    console.log("2. Ubah Data Anggota");
+    console.log("3. Proses Pengembalian Buku");
+    console.log("4. Perpanjang Peminjaman");
+    const pilihan: string = (await tanya("Pilih (1-4): ")).trim();
+
+    switch (pilihan) {
+        case "1":
+            await ubahBuku();
+            break;
+
+        case "2":
+            await ubahAnggota();
+            break;
+
+        case "3":
+            await kembalikanBuku();
+            break;
+
+        case "4":
+            await perpanjangPeminjaman();
+            break;
+
+        default:
+            console.log("Pilihan tidak valid.");
+            break;
+    }
+}
+
+// Submenu Hapus (Delete)
+async function menuHapus(): Promise<void> {
+    console.log("\n--- HAPUS DATA ---");
+    console.log("1. Hapus Buku");
+    console.log("2. Hapus Anggota");
+    const pilihan: string = (await tanya("Pilih (1-2): ")).trim();
+
+    switch (pilihan) {
+        case "1":
+            await hapusBuku();
+            break;
+
+        case "2":
+            await hapusAnggota();
+            break;
+
+        default:
+            console.log("Pilihan tidak valid.");
+            break;
+    }
+}
+
+// Submenu Cari (Search)
+async function menuCari(): Promise<void> {
+    console.log("\n--- CARI DATA ---");
+    console.log("1. Cari Buku berdasarkan Judul");
+    console.log("2. Cari Buku berdasarkan Pengarang");
+    console.log("3. Cari Buku berdasarkan Kode");
+    console.log("4. Cari Anggota berdasarkan Nama");
+    console.log("5. Cari Riwayat Peminjaman (per anggota / per buku)");
+    const pilihan: string = (await tanya("Pilih (1-5): ")).trim();
+
+    switch (pilihan) {
+        case "1":
+            await cariBuku("judul");
+            break;
+
+        case "2":
+            await cariBuku("pengarang");
+            break;
+
+        case "3":
+            await cariBuku("kode");
+            break;
+
+        case "4":
+            await cariAnggota();
+            break;
+
+        case "5":
+            await cariRiwayat();
+            break;
+
+        default:
+            console.log("Pilihan tidak valid.");
+            break;
+    }
+}
