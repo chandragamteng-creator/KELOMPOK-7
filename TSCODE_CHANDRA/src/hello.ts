@@ -580,3 +580,88 @@ async function menuCari(): Promise<void> {
             break;
     }
 }
+
+/ Chandra Solahudin Adhari
+// Menu utama
+// Fungsi utama program
+async function main(): Promise<void> {
+
+    // Memuat data dari file saat aplikasi mulai
+    muatData();
+
+    // Menyimpan kondisi program agar menu terus berjalan
+    let programBerjalan: boolean = true;
+
+    // Melakukan perulangan selama program aktif
+    while (programBerjalan) {
+
+        // Menampilkan menu utama
+        console.log("\n==========================================");
+        console.log("  PEMINJAMAN BUKU PERPUSTAKAAN");
+        console.log("  Modern Information Technology");
+        console.log("==========================================");
+        console.log("1. Tambah Data");
+        console.log("2. Lihat Data");
+        console.log("3. Ubah Data");
+        console.log("4. Hapus Data");
+        console.log("5. Cari Data");
+        console.log("6. Keluar");
+
+        // Menerima pilihan menu dari pengguna
+        const pilihan: string = (await tanya("\nMasukkan pilihan (1-6): ")).trim();
+
+        // Validasi pilihan menu menggunakan operator logika dan perbandingan
+        if (pilihan === "" || !Number.isInteger(Number(pilihan)) || !(Number(pilihan) >= 1 && Number(pilihan) <= 6)) {
+            console.log("Pilihan tidak valid. Silakan coba lagi.");
+
+        } else {
+
+            // Menentukan fitur yang dijalankan menggunakan switch
+            switch (pilihan) {
+
+                case "1":
+                    await menuTambah();
+                    break;
+
+                case "2":
+                    await menuLihat();
+                    break;
+
+                case "3":
+                    await menuUbah();
+                    break;
+
+                case "4":
+                    await menuHapus();
+                    break;
+
+                case "5":
+                    await menuCari();
+                    break;
+
+                case "6":
+                    // Menyimpan data lalu menghentikan perulangan program
+                    simpanData();
+                    programBerjalan = false;
+                    console.log("\nData tersimpan. Terima kasih telah menggunakan aplikasi.");
+                    break;
+
+                default:
+                    // Menangani pilihan yang tidak tersedia
+                    console.log("Menu tidak ditemukan.");
+                    break;
+            }
+        }
+    }
+
+    // Menutup koneksi terminal setelah program selesai
+    rl.close();
+}
+
+// Chandra Solahudin Adhari
+// Menu utama: menjalankan program
+// Menjalankan fungsi utama dan menangani kesalahan tak terduga
+main().catch((error: unknown) => {
+    console.error("Terjadi kesalahan:", error);
+    rl.close();
+});
