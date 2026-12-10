@@ -345,34 +345,5 @@ async function cariRiwayat(): Promise<void> {
 
         default:
             console.log("Pilihan tidak valid.");
-            break;
-    }
+            break
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
