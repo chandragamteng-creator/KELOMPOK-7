@@ -40,4 +40,10 @@ testing
 |  Chandra Solahudin Adhari <br> 263140707111106 <br> [@chandragamteng-creator](https://github.com/chandragamteng-creator) | 1. Screenshot 4 (Update) dan 5 (Delete) |
 |  Muhammad Rafi Dhiyaul Haq <br> 263140707111105 <br> [mrafidhiyaulhaq756-creator](https://github.com/mrafidhiyaulhaq756-bot) | 1. 1.5 Langkah algoritma search | 
 |  Yohanes Fetra Situmorang  <br> 263140707111095 <br> [yohanesfetras](https://github.com/yohanesfetras) | 1. 3.1 Baris splice/filter |
+### PROGRES 6, Senin 7 Desember 2026
 
+|  Anggota  |  Pembagian Tugas  |
+|---|---|
+|  Chandra Solahudin Adhari <br> 263140707111106 <br> [@chandragamteng-creator](https://github.com/chandragamteng-creator) | 1. 3.3 Screenshot 4 (Update) dan 5 (Delete) |
+|  Muhammad Rafi Dhiyaul Haq <br> 263140707111105 <br> [mrafidhiyaulhaq756-creator](https://github.com/mrafidhiyaulhaq756-bot) | 1. 1.5 langkah algoritma search | 
+|  Yohanes Fetra Situmorang  <br> 263140707111095 <br> [yohanesfetras](https://github.com/yohanesfetras) | 1. lengkapi seluruh baris 3.1 |
