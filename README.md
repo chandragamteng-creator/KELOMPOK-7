@@ -19,3 +19,11 @@ testing
 |  Chandra Solahudin Adhari <br> 263140707111106 <br> [@chandragamteng-creator](https://github.com/chandragamteng-creator) | 1. 1.3 Membuat Pattern Recognition. <br> 2. 1.4 Abstraction, membuat abstraction. |
 |  Muhammad Rafi Dhiyaul Haq <br> 263140707111105 <br> [mrafidhiyaulhaq756-creator](https://github.com/mrafidhiyaulhaq756-bot) | 1. 1.5 Algorithm Thinking (Menu Utama). <br> 2. 3.3 Screenshot menu utama. <br> 3. 2.2 Membuat keterangan alur. | 
 |  Yohanes Fetra Situmorang  <br> 263140707111095 <br> [yohanesfetras](https://github.com/yohanesfetras) | 1. 3.1 Baris ekspresi dan operator, seleksi kondisi, dan tipe data. <br> 2. 2.1 Membuat flow chart. |
+### PROGRES 3, Senin 30 November 2026
+
+|  Anggota  |  Pembagian Tugas  |
+|---|---|
+|  Chandra Solahudin Adhari <br> 263140707111106 <br> [@chandragamteng-creator](https://github.com/chandragamteng-creator) | 1. 3.3 Screenshot (Create dan validasi input) |
+|  Muhammad Rafi Dhiyaul Haq <br> 263140707111105 <br> [mrafidhiyaulhaq756-creator](https://github.com/mrafidhiyaulhaq756-bot) | 1. 1.5 Langkah algoritma | 
+|  Yohanes Fetra Situmorang  <br> 263140707111095 <br> [yohanesfetras](https://github.com/yohanesfetras) | 1. Perbarui 3.1 dan 3.2 |
+
