@@ -26,4 +26,12 @@ testing
 |  Chandra Solahudin Adhari <br> 263140707111106 <br> [@chandragamteng-creator](https://github.com/chandragamteng-creator) | 1. 3.3 Screenshot (Create dan validasi input) |
 |  Muhammad Rafi Dhiyaul Haq <br> 263140707111105 <br> [mrafidhiyaulhaq756-creator](https://github.com/mrafidhiyaulhaq756-bot) | 1. 1.5 Langkah algoritma | 
 |  Yohanes Fetra Situmorang  <br> 263140707111095 <br> [yohanesfetras](https://github.com/yohanesfetras) | 1. Perbarui 3.1 dan 3.2 |
+### PROGRES 4, Senin 2 Desember 2026
+
+|  Anggota  |  Pembagian Tugas  |
+|---|---|
+|  Chandra Solahudin Adhari <br> 263140707111106 <br> [@chandragamteng-creator](https://github.com/chandragamteng-creator) | 1. Screenshot 3 (read) |
+|  Muhammad Rafi Dhiyaul Haq <br> 263140707111105 <br> [mrafidhiyaulhaq756-creator](https://github.com/mrafidhiyaulhaq756-bot) | 1. Langkah algoritma | 
+|  Yohanes Fetra Situmorang  <br> 263140707111095 <br> [yohanesfetras](https://github.com/yohanesfetras) | 1. 3.1 baris pengulangan (loop) dan find/findindex |
+
 
