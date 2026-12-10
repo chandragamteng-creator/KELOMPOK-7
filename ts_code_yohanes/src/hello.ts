@@ -194,7 +194,7 @@ async function ubahBuku(): Promise<void> {
 }
 // Yohanes Fetra Situmorang
 // Update pengembalian
-// Fungsi untuk memproses pengembalian buku dan menghitung denda
+// Fungsi untuk memproses pengembalian buku dan denda
 async function kembalikanBuku(): Promise<void> {
     console.log("\n========== PENGEMBALIAN BUKU ==========");
 
