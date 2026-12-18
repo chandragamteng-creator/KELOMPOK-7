@@ -73,10 +73,61 @@ const daftarAnggota: Anggota[] = [
 ]
 
 // Menyimpan seluruh transaksi peminjaman
-const daftarPeminjaman: Peminjaman[] = []
+const hariIni: Date = new Date()
 
-// Menyimpan nomor transaksi berikutnya (nilainya berubah sehingga memakai let)
-let nomorPeminjaman: number = 1
+const daftarPeminjaman: Peminjaman[] = [
+    // 1. Peminjaman aktif, masih dalam batas waktu
+    {
+        id: 1,
+        idAnggota: "A001",
+        idBuku: "B001",
+        tanggalPinjam: tambahHari(hariIni, -3),
+        tanggalJatuhTempo: tambahHari(hariIni, 4),
+        tanggalKembali: null,
+        jumlahPerpanjangan: 0,
+        denda: 0,
+        status: false
+    },
+    // 2. Peminjaman aktif dan sudah terlambat 3 hari (untuk uji denda)
+    {
+        id: 2,
+        idAnggota: "A002",
+        idBuku: "B004",
+        tanggalPinjam: tambahHari(hariIni, -10),
+        tanggalJatuhTempo: tambahHari(hariIni, -3),
+        tanggalKembali: null,
+        jumlahPerpanjangan: 0,
+        denda: 0,
+        status: false
+    },
+    // 3. Peminjaman aktif yang sudah diperpanjang 1x (untuk uji perpanjangan)
+    {
+        id: 3,
+        idAnggota: "A003",
+        idBuku: "B003",
+        tanggalPinjam: tambahHari(hariIni, -5),
+        tanggalJatuhTempo: tambahHari(hariIni, 9),
+        tanggalKembali: null,
+        jumlahPerpanjangan: 1,
+        denda: 0,
+        status: false
+    },
+    // 4. Peminjaman yang sudah dikembalikan terlambat 3 hari (untuk riwayat)
+    {
+        id: 4,
+        idAnggota: "A001",
+        idBuku: "B002",
+        tanggalPinjam: tambahHari(hariIni, -20),
+        tanggalJatuhTempo: tambahHari(hariIni, -13),
+        tanggalKembali: tambahHari(hariIni, -10),
+        jumlahPerpanjangan: 0,
+        denda: 15000,
+        status: true
+    }
+]
+
+// Menyimpan nomor transaksi berikutnya (lanjut setelah 4 data seed)
+let nomorPeminjaman: number = 5
 
 // Menyimpan nilai tetap aplikasi (tidak berubah sehingga memakai const)
 const FILE_DATA: string = "data.json"
